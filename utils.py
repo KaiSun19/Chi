@@ -9,11 +9,8 @@ import time
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
-from pydantic import Field
-
 from classes import StockReport, CompanyProfile, Fundamentals, FinancialHealth, Valuation, TechnicalAnalysis, EarningsAndAnalysts, OwnershipAndDividends, BusinessExposure, NewsResult
-from pydantic import Field
-from typing import Any, Literal
+from typing import Any, List, Literal
 
 def set_env(var: str):
     if not os.environ.get(var):
@@ -21,7 +18,7 @@ def set_env(var: str):
 
 def parse_stock_data_to_report(
     stock_data_result: dict[str, Any],
-    stock_news_result: list[NewsResult] = Field(default_factory=list),
+    stock_news_result: list[NewsResult] | None = None,
     ticker: str | None = None,
 ) -> StockReport:
     """
@@ -47,7 +44,9 @@ def parse_stock_data_to_report(
     if not isinstance(stock_data_result, dict):
         raise ValueError("Invalid ticker data")
 
-    if not isinstance(stock_news_result, list):
+    if stock_news_result is None:
+        stock_news_result = []
+    elif not isinstance(stock_news_result, list):
         raise ValueError("Invalid stock news result")
 
     return StockReport(
@@ -103,14 +102,18 @@ def get_stock_prices(symbols, start_date: str | None = None, end_date: str | Non
 
   if start_date is None:
     start_date = end_date
-    
+
+  single_day = start_date == end_date
   if market_session_status() in ["weekend", "pre_market"] and end_date == datetime.today().strftime('%Y-%m-%d'):
     previous_day = datetime.strptime(end_date, '%Y-%m-%d') - timedelta(days=1)
     while previous_day.weekday() >= 5:  # 5 and 6 correspond to Saturday and Sunday
       previous_day -= timedelta(days=1)
-      start_date = (datetime.strptime(start_date, '%Y-%m-%d') - timedelta(days=1)).strftime('%Y-%m-%d')
+      if not single_day:
+        start_date = (datetime.strptime(start_date, '%Y-%m-%d') - timedelta(days=1)).strftime('%Y-%m-%d')
     previous_day_str = previous_day.strftime('%Y-%m-%d')
     end_date = previous_day_str
+    if single_day:
+      start_date = previous_day_str
 
   if type(symbols) == str:
     symbols = [symbols]
@@ -148,7 +151,7 @@ def get_stock_prices(symbols, start_date: str | None = None, end_date: str | Non
             close_df = close_df.apply(pd.to_numeric, errors='coerce').dropna(how='all')
 
             if not close_df.empty:
-              final_df = close_df.stack(future_stack=True).dropna().to_frame(name='c')
+              final_df = pd.DataFrame(close_df.stack(future_stack=True).dropna(), columns=['c'])
               final_df.index = final_df.index.set_names(['t', 'symbol'])
 
               t_index = pd.to_datetime(final_df.index.get_level_values('t'))
@@ -223,8 +226,14 @@ def backfill_missing_data(incomplete_series: pd.Series,
     ).sort_index()
 
     # Compute log returns
-    df["asset_ret"] = np.log(df["asset"]).diff()
-    df["benchmark_ret"] = np.log(df["benchmark"]).diff()
+    df["asset_ret"] = pd.Series(
+        np.log(df["asset"].to_numpy(dtype=float)),
+        index=df.index,
+    ).diff()
+    df["benchmark_ret"] = pd.Series(
+        np.log(df["benchmark"].to_numpy(dtype=float)),
+        index=df.index,
+    ).diff()
 
     # Only train on periods where both returns exist
     train = df.dropna(subset=["asset_ret", "benchmark_ret"])
@@ -262,17 +271,131 @@ def backfill_missing_data(incomplete_series: pd.Series,
         return incomplete_series.reindex(benchmark_series.index)
 
     # Backfill backwards only
-    prev_price = df.loc[first_valid_index, "asset"]
+    asset_values = df["asset"].to_numpy(dtype=float)
+    first_valid_position = df.index.get_loc(first_valid_index)
+    if not isinstance(first_valid_position, int):
+        raise ValueError("Asset and benchmark index must contain unique dates")
+    prev_price = float(asset_values[first_valid_position])
 
     prior_dates = df.loc[:first_valid_index].index[::-1]
 
     for date in prior_dates[1:]:
-        if pd.isna(backfilled.loc[date]):
-            if not pd.isna(df.loc[date + pd.Timedelta(days=0), "benchmark_ret"]):
-                predicted_ret = alpha + beta * df.loc[date + pd.Timedelta(days=0), "benchmark_ret"]
+        date_position = df.index.get_loc(date)
+        if not isinstance(date_position, int):
+            raise ValueError("Asset and benchmark index must contain unique dates")
+        if pd.isna(backfilled.at[date]):
+            benchmark_return = float(df["benchmark_ret"].to_numpy(dtype=float)[date_position])
+            if not pd.isna(benchmark_return):
+                predicted_ret = alpha + beta * float(benchmark_return)
                 prev_price = prev_price / np.exp(predicted_ret)
-                backfilled.loc[date] = prev_price
+                backfilled.at[date] = prev_price
         else:
-            prev_price = backfilled.loc[date]
+            prev_price = float(backfilled.to_numpy(dtype=float)[date_position])
 
     return backfilled.reindex(benchmark_series.index)
+
+def get_returns_df_from_prices(prices_df: pd.DataFrame, ticker_list: List[str]) -> pd.DataFrame:
+
+  prices_df_copy = prices_df.copy()
+
+  if prices_df.index.nlevels > 1:
+    prices_collection: dict[str, pd.Series] = {}
+    for ticker in ticker_list:
+      prices_collection[ticker] = prices_df.loc[ticker]['c']
+    prices_df_copy = pd.DataFrame(prices_collection)
+
+  price_ratios = prices_df_copy / prices_df_copy.shift(1)
+  return pd.DataFrame(
+      np.log(price_ratios.to_numpy(dtype=float)),
+      index=price_ratios.index,
+      columns=price_ratios.columns,
+  ).dropna()
+
+
+def get_sharpe_ratio(
+    returns_df: pd.DataFrame | pd.Series,
+    return_col: str | None = None,
+) -> float:
+    """
+    Calculates the annualized Sharpe ratio from a DataFrame or Series of periodic returns.
+    Assumes risk free rate is the return of a 3-Month US Treasury Bill and no. trading days in a year is 252
+    """
+    periods_per_year = 252
+    risk_free_rate = get_stock_prices('^IRX' , start_date = (datetime.today() - pd.DateOffset(days=7)).strftime('%Y-%m-%d'), end_date=datetime.today().strftime('%Y-%m-%d')).loc['^IRX'].iloc[-1]['c'] / 100
+
+    if returns_df.empty:
+        return np.nan
+
+    if isinstance(returns_df, pd.Series):
+        returns_df = returns_df.to_frame()
+
+    if return_col is not None:
+        if return_col not in returns_df.columns:
+            raise ValueError(f"Column '{return_col}' not found in DataFrame.")
+        returns = returns_df[return_col].dropna()
+    else:
+        returns = returns_df[returns_df.columns[0]].dropna()
+
+    if len(returns) < 2:
+        return np.nan
+
+    rf_per_period = (1 + risk_free_rate) ** (1 / periods_per_year) - 1
+    excess_returns = returns - rf_per_period
+
+    std_dev = excess_returns.std(ddof=1)
+    if std_dev == 0 or np.isnan(std_dev):
+        return np.nan
+
+    sharpe_ratio = (excess_returns.mean() / std_dev) * np.sqrt(periods_per_year)
+    return float(sharpe_ratio)
+
+
+def get_max_drawdown(
+    returns_df: pd.DataFrame | pd.Series,
+    return_col: str | None = None,
+) -> float:
+    """
+    Calculates the maximum drawdown of a returns series or DataFrame.
+    """
+    if returns_df.empty:
+        return np.nan
+
+    if isinstance(returns_df, pd.Series):
+        returns_df = returns_df.to_frame()
+
+    if return_col is not None:
+        if return_col not in returns_df.columns:
+            raise ValueError(f"Column '{return_col}' not found in DataFrame.")
+        returns = returns_df[return_col].dropna()
+    else:
+        returns = returns_df[returns_df.columns[0]].dropna()
+
+    if len(returns) == 0:
+        return np.nan
+
+    cumulative_wealth = (returns).cumsum().apply(np.exp)
+    running_max = cumulative_wealth.cummax()
+    drawdowns = (cumulative_wealth - running_max) / running_max
+    return float(abs(drawdowns.min()))
+
+
+def get_cvar(returns_df : pd.DataFrame | pd.Series, return_col : str | None = None , alpha = 0.95) -> float:
+  """
+  Calculates the Conditional Value-at-Risk (CVaR) of a returns series or DataFrame.
+  """
+  if returns_df.empty:
+      return np.nan
+
+  if isinstance(returns_df, pd.Series):
+      returns_df = returns_df.to_frame()
+
+  if return_col is not None:
+      if return_col not in returns_df.columns:
+          raise ValueError(f"Column '{return_col}' not found in DataFrame.")
+      returns = returns_df[return_col].dropna()
+  else:
+      returns = returns_df[returns_df.columns[0]].dropna()
+
+  cutoff_index = max(1, int(round(len(returns) * (1 - alpha))))
+  returns_at_cvar = returns.sort_values(ascending=True)[:cutoff_index]
+  return float(returns_at_cvar.mean())

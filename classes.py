@@ -1,7 +1,7 @@
+from datetime import datetime
 from typing import Any, Literal, NotRequired, TypedDict
-from langgraph.graph import add_messages
+import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from typing import Annotated
 
 class ScanResult(TypedDict):
     ticker: str
@@ -86,7 +86,7 @@ class NewsResponse(TypedDict):
 class Filter(TypedDict):
     field: str
     operator: Literal['<', '<=', '>', '>=', 'EQ', 'NEQ', 'IN', 'NOT_IN']
-    value: str | int | float | bool | tuple[str | int | float | bool]
+    value: str | int | float | bool | tuple[str | int | float | bool, ...]
 
 class TickerbotModel(BaseModel):
     model_config = ConfigDict(
@@ -214,6 +214,7 @@ class BusinessExposure(TickerbotModel):
 
 
 class StockReport(TickerbotModel):
+    ticker: str | None = None
     company_profile: CompanyProfile
     fundamentals: Fundamentals = Field(default_factory=Fundamentals)
     financial_health: FinancialHealth = Field(default_factory=FinancialHealth)
@@ -258,8 +259,8 @@ class SummarizationGraphState(TypedDict):
     filtered_report: FilteredStockReport
 
 class OverallGraphState(TypedDict):
-    stock_reports: list[StockReport] = Field(default_factory=list)
-    stock_summaries: list[SummarizationGraphState] = Field(default_factory=list)
+    stock_reports: list[StockReport]
+    stock_summaries: list[SummarizationGraphState]
 
 class FredIndicator(TypedDict):
     name: str
@@ -300,8 +301,9 @@ class FredSeriesObservationFiltered(TypedDict):
     date: str
     value: str
 
-class FredIndicatorWithData(FredIndicator):
-    series_data: list[FredSeriesObservationFiltered]
+class FredIndicatorWithData(TypedDict):
+    indicator: FredIndicator
+    data: list[FredSeriesObservationFiltered]
 
 class FredSeriesResponse(TypedDict):
     realtime_start: str
@@ -327,21 +329,38 @@ ConstraintOperator = Literal[
 ]
 
 ConstraintValue = float | int | str | list[str]
+ConstraintType = Literal['asset_weight', 'category_weight', 'cvar', 'cvar_down', 'beta']
 
 class PortfolioConstraint(TypedDict):
-    constraint: str
+    constraint: ConstraintType
     description: str
     operator: ConstraintOperator
     value: ConstraintValue
     applied_to: list[Literal["stocks", "etfs"]]
+    category: NotRequired[str]
+
+class PortfolioReport(TypedDict):
+    report: str
+    portfolio_constraints: list[PortfolioConstraint]
+
+PortfolioWeights = pd.DataFrame
+
+class BacktestResult(TypedDict):
+    backtest_time: datetime
+    portfolio_weights: PortfolioWeights
+    benchmark_cum_return: float
+    portfolio_cum_return: float
+    benchmark_sharpe_ratio: float
+    portfolio_sharpe_ratio: float
+    portfolio_max_drawdown: float
+    benchmark_max_drawdown: float
+    portfolio_cvar_95: float
+    benchmark_cvar_95: float
+    portfolio_category_allocation: dict[str, float]
 
 class MacroReportOutput(BaseModel):
     macro_report: str = Field(default_factory=str, description="The macroeconomic report text")
     portfolio_constraints: list[PortfolioConstraint] = Field(default_factory=list , description="The list of portfolio constraints")
 
-class OrchestratorGraphState(TypedDict):
-    #messages is needed to enable deferring to a tool node 
-    messages: Annotated[list, add_messages]
-    fred_series_data: dict[str , FredIndicatorWithData] = Field(default_factory=dict)
-    portfolio_constraints: list[PortfolioConstraint] = Field(default_factory=list)
-    macro_report: str = Field(default_factory=str)
+class PortfolioConstraintsOutput(BaseModel):
+    portfolio_constraints: list[PortfolioConstraint]

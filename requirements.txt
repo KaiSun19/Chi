@@ -5,3 +5,10 @@ langchain-tavily
 langgraph-prebuilt
 requests
 python-dotenv
+pandas
+numpy
+yfinance
+scikit-learn
+cvxpy
+pydantic
+langchain-core

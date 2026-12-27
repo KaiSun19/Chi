@@ -491,3 +491,260 @@ ETFS = [
 ]
 
 INCOMPLETE_ETFS = ["SEMI"]
+
+
+BACKTEST_ETFS = [
+    # BONDS
+    {
+        "name": "Vanguard Total World Bond ETF",
+        "category": "Bonds",
+        "ticker": "BNDW",
+        "uk_proxy": "AGBP",
+        "description": "Broad global investment-grade bond exposure.",
+    },
+    {
+        "name": "iShares 1-3 Year Treasury Bond ETF",
+        "category": "Bonds",
+        "ticker": "SHY",
+        "uk_proxy": "IBTS",
+        "description": "Short-duration US Treasury bonds.",
+    },
+    {
+        "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+        "category": "Bonds",
+        "ticker": "LQD",
+        "uk_proxy": None,
+        "description": "US investment-grade corporate bonds.",
+    },
+    {
+        "name": "iShares 20+ Year Treasury Bond ETF",
+        "category": "Bonds",
+        "ticker": "TLT",
+        "uk_proxy": None,
+        "description": "Long-duration US Treasury bonds.",
+    },
+    {
+        "name": "iShares TIPS Bond ETF",
+        "category": "Bonds",
+        "ticker": "TIP",
+        "uk_proxy": None,
+        "description": "US inflation-protected Treasury bonds.",
+    },
+    {
+        "name": "iShares iBoxx High Yield Corporate Bond ETF",
+        "category": "Bonds",
+        "ticker": "HYG",
+        "uk_proxy": "SHYU",
+        "description": "US high-yield corporate bonds.",
+    },
+    {
+        "name": "iShares J.P. Morgan USD Emerging Markets Bond ETF",
+        "category": "Bonds",
+        "ticker": "EMB",
+        "uk_proxy": None,
+        "description": "Emerging-market sovereign and corporate bonds.",
+    },
+    {
+        "name": "Vanguard Total International Bond ETF",
+        "category": "Bonds",
+        "ticker": "BNDX",
+        "uk_proxy": None,
+        "description": "International investment-grade bonds hedged to USD.",
+    },
+
+    # COMMODITIES
+    {
+        "name": "Invesco DB Commodity Index Tracking Fund",
+        "category": "Commodities",
+        "ticker": "DBC",
+        "uk_proxy": "ICOM",
+        "description": "Diversified exposure to commodity futures.",
+    },
+    {
+        "name": "SPDR Gold MiniShares Trust",
+        "category": "Commodities",
+        "ticker": "GLDM",
+        "uk_proxy": "GLDW",
+        "description": "Physical gold exposure.",
+    },
+    {
+        "name": "Global X Copper Miners ETF",
+        "category": "Commodities",
+        "ticker": "COPX",
+        "uk_proxy": None,
+        "description": "Companies involved in copper mining.",
+    },
+    {
+        "name": "United States Oil Fund",
+        "category": "Commodities",
+        "ticker": "USO",
+        "uk_proxy": None,
+        "description": "Oil futures exposure.",
+    },
+    {
+        "name": "Teucrium Corn Fund",
+        "category": "Commodities",
+        "ticker": "CORN",
+        "uk_proxy": None,
+        "description": "Corn futures exposure.",
+    },
+    {
+        "name": "United States Natural Gas Fund",
+        "category": "Commodities",
+        "ticker": "UNG",
+        "uk_proxy": None,
+        "description": "Natural gas futures exposure.",
+    },
+    {
+        "name": "Global X Uranium ETF",
+        "category": "Commodities",
+        "ticker": "URA",
+        "uk_proxy": None,
+        "description": "Uranium mining and nuclear energy companies.",
+    },
+    {
+        "name": "Global X Lithium & Battery Tech ETF",
+        "category": "Commodities",
+        "ticker": "LIT",
+        "uk_proxy": "LITG",
+        "description": "Lithium mining and battery technology companies.",
+    },
+
+    # US EQUITIES
+    {
+        "name": "Vanguard S&P 500 ETF",
+        "category": "Stocks",
+        "ticker": "VOO",
+        "uk_proxy": "VUAG",
+        "description": "Large-cap US equity market exposure.",
+    },
+    {
+        "name": "iShares Russell 2000 ETF",
+        "category": "Stocks",
+        "ticker": "IWM",
+        "uk_proxy": None,
+        "description": "US small-cap equities.",
+    },
+    {
+        "name": "iShares US Growth ETF",
+        "category": "Stocks",
+        "ticker": "IUSG",
+        "uk_proxy": None,
+        "description": "US equities with growth characteristics.",
+    },
+    {
+        "name": "iShares US Value ETF",
+        "category": "Stocks",
+        "ticker": "IUSV",
+        "uk_proxy": None,
+        "description": "US equities with value characteristics.",
+    },
+    {
+        "name": "Invesco QQQ Trust",
+        "category": "Stocks",
+        "ticker": "QQQ",
+        "uk_proxy": "EQGB",
+        "description": "NASDAQ-100 exposure, heavily weighted towards growth and technology.",
+    },
+    {
+        "name": "ProShares S&P 500 Dividend Aristocrats ETF",
+        "category": "Stocks",
+        "ticker": "NOBL",
+        "uk_proxy": "USDV",
+        "description": "Established US companies with consistent dividend growth.",
+    },
+
+    # INTERNATIONAL EQUITIES
+    {
+        "name": "iShares MSCI Emerging Markets ETF",
+        "category": "Stocks",
+        "ticker": "EEM",
+        "uk_proxy": None,
+        "description": "Emerging-market equities including China, India and Taiwan.",
+    },
+    {
+        "name": "iShares MSCI EAFE ETF",
+        "category": "Stocks",
+        "ticker": "EFA",
+        "uk_proxy": None,
+        "description": "Developed markets outside the US and Canada.",
+    },
+    {
+        "name": "iShares China Large-Cap ETF",
+        "category": "Stocks",
+        "ticker": "FXI",
+        "uk_proxy": None,
+        "description": "Large-cap Chinese equities.",
+    },
+    {
+        "name": "Vanguard FTSE Europe ETF",
+        "category": "Stocks",
+        "ticker": "VGK",
+        "uk_proxy": None,
+        "description": "European equity market exposure.",
+    },
+
+    # THEMATIC EQUITIES
+    {
+        "name": "iShares US Technology ETF",
+        "category": "Stocks",
+        "ticker": "XLK",
+        "uk_proxy": "IUIT",
+        "description": "US technology sector exposure.",
+    },
+    {
+        "name": "iShares Semiconductor ETF",
+        "category": "Stocks",
+        "ticker": "SOXX",
+        "uk_proxy": "SEMI",
+        "description": "Semiconductor manufacturers and equipment companies.",
+    },
+    {
+        "name": "First Trust Cloud Computing ETF",
+        "category": "Stocks",
+        "ticker": "SKYY",
+        "uk_proxy": None,
+        "description": "Cloud computing and infrastructure companies.",
+    },
+    {
+        "name": "iShares Global Clean Energy ETF",
+        "category": "Stocks",
+        "ticker": "ICLN",
+        "uk_proxy": None,
+        "description": "Renewable energy companies.",
+    },
+    {
+        "name": "Energy Select Sector SPDR Fund",
+        "category": "Stocks",
+        "ticker": "XLE",
+        "uk_proxy": None,
+        "description": "US energy producers and services.",
+    },
+    {
+        "name": "Consumer Staples Select Sector SPDR Fund",
+        "category": "Stocks",
+        "ticker": "XLP",
+        "uk_proxy": "XLPS",
+        "description": "Defensive US consumer staples companies.",
+    },
+    {
+        "name": "Health Care Select Sector SPDR Fund",
+        "category": "Stocks",
+        "ticker": "XLV",
+        "uk_proxy": None,
+        "description": "US healthcare sector exposure.",
+    },
+
+    # REAL ESTATE
+    {
+        "name": "iShares US Real Estate ETF",
+        "category": "REIT",
+        "ticker": "IYR",
+        "uk_proxy": "IUSP",
+        "description": "US real estate investment trusts.",
+    },
+]
+
+CONSTRAINT_DESCS = { "asset_weight" : "maximum weight of any single asset, expressed as a percentage; the optimizer independently enforces fixed per-asset weights between 0 and 1", "category_weight": "minimum or maximum total weight allocated to a named asset category, expressed as a fraction from 0 to 1", "cvar": "maximum portfolio daily 95% CVaR loss as a percentage", "cvar_down": "maximum portfolio daily 95% CVaR loss on benchmark-down days as a percentage", "beta": "portfolio beta requirement relative to benchmark" }
+
+ETF_TICKERS = ['BNDW', 'SHY', 'LQD', 'TLT', 'TIP', 'HYG', 'EMB', 'BNDX', 'DBC', 'GLDM', 'COPX', 'USO', 'CORN', 'UNG', 'URA', 'LIT', 'VOO', 'IWM', 'IUSG', 'IUSV', 'QQQ', 'NOBL', 'EEM', 'EFA', 'FXI', 'VGK', 'XLK', 'SOXX', 'SKYY', 'ICLN', 'XLE', 'XLP', 'XLV', 'IYR']
