@@ -11,12 +11,12 @@ from pydantic import SecretStr
 from langchain_core.runnables import RunnableConfig
 from sqlalchemy import JSON
 
-from classes import Filter, FredIndicatorWithData, FredMetadataResponse, FredSeriesResponse, NewsResponse, MacroReportOutput, PortfolioConstraint, PortfolioConstraintsOutput, PortfolioReport, ScanResponse, SummarizationGraphState, OverallGraphState
+from classes import Filter, FredIndicatorWithData, FredMetadataResponse, FredSeriesObservationFiltered, FredSeriesResponse, FredSeriesStatSummary, NewsResponse, MacroReportOutput, PortfolioConstraint, PortfolioConstraintsOutput, PortfolioReport, ScanResponse, SummarizationGraphState, OverallGraphState
 from constants import ALL_FRED_INDICATORS_SERIES_IDS, CONSTRAINT_DESCS, ETF_TICKERS, FRED_INDICATORS, IS_TESTING
 from graph_states import AllocatorGraphState, OrchestratorGraphState
 from portfolio_backtester import PortfolioBacktester
 from prompts import BACKTEST_REPORT_PROMPT, CONSTRAINT_ITERATION_PROMPT, SUMMARY_PROMPT, MACROECONOMIC_REPORT_PROMPT
-from utils import get_returns_df_from_prices, get_stock_prices
+from utils import compute_fred_stat_summary, get_returns_df_from_prices, get_stock_prices
 
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
@@ -38,6 +38,8 @@ SCREENER_FILTERS: List[Filter] = [
 NEWS_SELECT = "id,time_published,title,summary,source,source_domain,category,topics,url,overall_sentiment_score,overall_sentiment_label"
 
 DATE_3_YEARS_AGO = (pd.Timestamp.now() - pd.DateOffset(years=3)).strftime('%Y-%m-%d')
+
+CONSTRAINT_ITERATION_LIMIT = 1
 
 def serialize_screener_filters(filters: List[Filter]) -> dict:
 
@@ -131,8 +133,6 @@ def fetch_fred_metadata(series_id: str) -> FredMetadataResponse:
     - FredMetadataResponse: The metadata response for the specified series.
     """
 
-    print(f'Fetching metadata for series ID: {series_id}')
-
     api_key = os.getenv("FRED_API_KEY")
 
     response = requests.get(
@@ -156,16 +156,15 @@ def fetch_fred_series(series_id: str, api_key: str) -> FredSeriesResponse:
 
     return response.json()
 
-def fetch_all_fred_series_data(api_key: str) -> dict[str, list[dict[str, str]]]:
+def fetch_all_fred_series_data(api_key: str) -> dict[str, list[FredSeriesObservationFiltered]]:
 
     if IS_TESTING:
         with open('mock_data/all_fred_series_data_3y.json', 'r', encoding='utf-8') as file:
             return json.load(file)
 
-    all_fred_series_data = {}
+    all_fred_series_data: dict[str, list[FredSeriesObservationFiltered]] = {}
 
     for id in ALL_FRED_INDICATORS_SERIES_IDS:
-        print(f'Fetching data for series ID: {id}')
         series_data = fetch_fred_series(id, api_key)['observations']
         all_fred_series_data[id] = list(map(lambda x : {"date": x["date"], "value": x["value"]}, series_data))
 
@@ -190,12 +189,12 @@ def should_continue_to_tools(state: OrchestratorGraphState) -> Literal["tools", 
 def should_iterate_constraints(state: OrchestratorGraphState) -> Literal["iterate_constraints", "end"]:
     """Refine constraints only when another backtest will run."""
 
-    if state.get('portfolio_iteration_count', 0) < 3:
+    if state.get('portfolio_iteration_count', 0) < CONSTRAINT_ITERATION_LIMIT:
         return "iterate_constraints"
     return "end"
 
 
-def iterate_constraints(state: OrchestratorGraphState) -> dict[str, list[PortfolioConstraint]]:
+def iterate_constraints(state: OrchestratorGraphState) -> dict[str, list[PortfolioConstraint] | int]:
     """Receives the latest report from the allocator and uses it to refactor constraints"""
 
     allocator_state = state.get("allocator_graph_state")
@@ -203,15 +202,35 @@ def iterate_constraints(state: OrchestratorGraphState) -> dict[str, list[Portfol
         raise ValueError("Cannot iterate constraints without allocator graph state")
 
     latest_portfolio_report = allocator_state.latest_portfolio_report
-
     if latest_portfolio_report is None:
         raise ValueError("Cannot iterate constraints without a portfolio report")
+    if allocator_state.backtester is None or not allocator_state.backtester.backtest_results:
+        raise ValueError("Cannot iterate constraints without a backtest result")
+
+    latest_backtest_result = allocator_state.backtester.get_latest_backtest_result()
+    fred_summaries_by_year: dict[int, dict[str, FredSeriesStatSummary]] = {}
+    for series_id, summaries in state["fred_series_stat_summary"].items():
+        for summary in summaries:
+            fred_summaries_by_year.setdefault(summary["year"], {})[series_id] = summary
+
+    fred_stat_summary_with_backtest_results = json.dumps([
+        {
+            **annual_result,
+            "fred_stat_summary": fred_summaries_by_year.get(annual_result["year"], {}),
+        }
+        for annual_result in latest_backtest_result["rolling_annual_results"]
+    ], indent=2)
+
+    print('AT ITERATE CONSTRAINTS')
+    print("combined FRED summaries with backtest results",
+          fred_stat_summary_with_backtest_results)
 
     system_message = CONSTRAINT_ITERATION_PROMPT.format(
         latest_portfolio_constraints=json.dumps(allocator_state.latest_portfolio_constraints),
         portfolio_iteration_history=json.dumps(allocator_state.portfolio_reports_history[:-1]),
         latest_portfolio_report=latest_portfolio_report['report'],
-        constraint_types=CONSTRAINT_DESCS
+        constraint_types=CONSTRAINT_DESCS,
+        fred_stat_summary_with_backtest_results=fred_stat_summary_with_backtest_results,
     )
 
     structured_llm = orchestrator_llm.with_structured_output(PortfolioConstraintsOutput, method="json_schema")
@@ -226,7 +245,10 @@ def iterate_constraints(state: OrchestratorGraphState) -> dict[str, list[Portfol
 
     print('ITERATED CONSTRAINTS', output.portfolio_constraints)
 
-    return {"portfolio_constraints": output.portfolio_constraints}
+    portfolio_iteration_count = state.get("portfolio_iteration_count", 0) + 1
+    print('iteration count is now ', portfolio_iteration_count)
+
+    return {"portfolio_constraints": output.portfolio_constraints, "portfolio_iteration_count": portfolio_iteration_count}
 
 
 def instantiate_backtester(state: AllocatorGraphState) -> dict[str, PortfolioBacktester]:
@@ -299,13 +321,20 @@ def create_backtest_report(state: AllocatorGraphState) -> dict[str, PortfolioRep
 
 
 def call_allocator_graph(state: OrchestratorGraphState) -> dict[str, AllocatorGraphState | int]:
+    """
+    Calls the allocator graph with the current orchestrator state. Should only be called when initial portfolio constraints and macro report have been created.
 
-    print('CALLING ALLOCATOR GRAPH')
-    print('STATE:', state)
+    Args:
+        state (OrchestratorGraphState): The current state of the orchestrator graph.
+
+    Returns:
+        dict[str, AllocatorGraphState | int]: The updated allocator graph state and the portfolio iteration count.
+    """
 
     allocator_input: dict[str, object] = {
         "messages": state["messages"],
         "latest_portfolio_constraints": state.get("portfolio_constraints", []),
+        "fred_stat_summary": state.get("fred_series_stat_summary", {}),
     }
 
     previous_state = state.get("allocator_graph_state")
@@ -319,11 +348,8 @@ def call_allocator_graph(state: OrchestratorGraphState) -> dict[str, AllocatorGr
         })
         
     allocator_result = allocator_graph.invoke(AllocatorGraphState.model_validate(allocator_input))
-    portfolio_iteration_count = state.get("portfolio_iteration_count", 0) + 1
-
-    print('iteration count is now ', portfolio_iteration_count)
     
-    return {"allocator_graph_state": AllocatorGraphState.model_validate(allocator_result), "portfolio_iteration_count": portfolio_iteration_count}
+    return {"allocator_graph_state": AllocatorGraphState.model_validate(allocator_result)}
 
 
 def build_allocator_graph():
@@ -437,11 +463,13 @@ if __name__ == "__main__":
         graph.invoke(
             cast(OrchestratorGraphState, {
                 "fred_series_data": fred_indicators_with_data,
+                #series id is only needed because LLM retains context of fred_series_data
+                "fred_series_stat_summary": {series_id: compute_fred_stat_summary(
+                    all_fred_series_data.get(series_id, []), 
+                    FRED_INDICATORS[series_id]["description"]) for series_id in FRED_INDICATORS
+                },
                 "messages": [HumanMessage(content="Generate the macro report and constraints")],
             }),
             config=cast(RunnableConfig, thread),
         ),
     )
-
-    print('START OF ITERATION HISTORY')
-    print(orchestrator_state['allocator_graph_state'].portfolio_reports_history)

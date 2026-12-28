@@ -301,6 +301,14 @@ class FredSeriesObservationFiltered(TypedDict):
     date: str
     value: str
 
+class FredSeriesStatSummary(TypedDict):
+    description: str
+    year: int
+    average: float
+    high: float
+    low: float
+    standard_deviation: float
+
 class FredIndicatorWithData(TypedDict):
     indicator: FredIndicator
     data: list[FredSeriesObservationFiltered]
@@ -345,6 +353,16 @@ class PortfolioReport(TypedDict):
 
 PortfolioWeights = pd.DataFrame
 
+class AnnualBacktestResult(TypedDict):
+    year: int
+    benchmark_cum_return: float
+    portfolio_cum_return: float
+    benchmark_sharpe_ratio: float
+    portfolio_sharpe_ratio: float
+    portfolio_max_drawdown: float
+    benchmark_max_drawdown: float
+    portfolio_cvar_95: float
+    benchmark_cvar_95: float
 class BacktestResult(TypedDict):
     backtest_time: datetime
     portfolio_weights: PortfolioWeights
@@ -357,6 +375,7 @@ class BacktestResult(TypedDict):
     portfolio_cvar_95: float
     benchmark_cvar_95: float
     portfolio_category_allocation: dict[str, float]
+    rolling_annual_results: list[AnnualBacktestResult]
 
 class MacroReportOutput(BaseModel):
     macro_report: str = Field(default_factory=str, description="The macroeconomic report text")

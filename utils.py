@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import date, timedelta
 from getpass import getpass
 import os
 from datetime import datetime , time as datetimeTime
@@ -9,8 +9,8 @@ import time
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
-from classes import StockReport, CompanyProfile, Fundamentals, FinancialHealth, Valuation, TechnicalAnalysis, EarningsAndAnalysts, OwnershipAndDividends, BusinessExposure, NewsResult
-from typing import Any, List, Literal
+from classes import FredSeriesObservationFiltered, FredSeriesStatSummary, StockReport, CompanyProfile, Fundamentals, FinancialHealth, Valuation, TechnicalAnalysis, EarningsAndAnalysts, OwnershipAndDividends, BusinessExposure, NewsResult
+from typing import Any, List, Literal, cast
 
 def set_env(var: str):
     if not os.environ.get(var):
@@ -399,3 +399,30 @@ def get_cvar(returns_df : pd.DataFrame | pd.Series, return_col : str | None = No
   cutoff_index = max(1, int(round(len(returns) * (1 - alpha))))
   returns_at_cvar = returns.sort_values(ascending=True)[:cutoff_index]
   return float(returns_at_cvar.mean())
+
+def compute_fred_stat_summary(
+    series_data: list[FredSeriesObservationFiltered],
+    description: str,
+) -> list[FredSeriesStatSummary]:
+    """Summarize available observations by year using population standard deviation.
+
+    FRED's "." missing values are excluded; years without values are omitted.
+    """
+    values_by_year: dict[int, list[float]] = {}
+    for observation in series_data:
+        if observation["value"] == ".":
+            continue
+        year = date.fromisoformat(observation["date"]).year
+        values_by_year.setdefault(year, []).append(float(observation["value"]))
+
+    return [
+        {
+            "year": year,
+            "description": description,
+            "average": cast(float, np.round(np.mean(values), 4)),
+            "high": cast(float, max(values)),
+            "low": cast(float, min(values)),
+            "standard_deviation": cast(float, np.round(np.std(values, ddof=0), 4)),
+        }
+        for year, values in sorted(values_by_year.items())
+    ]

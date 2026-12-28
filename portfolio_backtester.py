@@ -5,9 +5,46 @@ import cvxpy as cp
 import numpy as np
 import pandas as pd
 
-from classes import BacktestResult, PortfolioConstraint
+from classes import AnnualBacktestResult, BacktestResult, PortfolioConstraint
 from constants import BACKTEST_ETFS as ETFS
 from utils import get_cvar, get_max_drawdown, get_sharpe_ratio
+
+
+def get_annual_backtest_reports(
+    portfolio_returns: pd.Series,
+    benchmark_returns: pd.DataFrame | pd.Series,
+) -> list[AnnualBacktestResult]:
+    if isinstance(benchmark_returns, pd.DataFrame):
+        if benchmark_returns.shape[1] != 1:
+            raise ValueError("Benchmark returns must have exactly one column")
+        benchmark_returns = benchmark_returns.iloc[:, 0]
+    if not isinstance(portfolio_returns.index, pd.DatetimeIndex) or not isinstance(
+        benchmark_returns.index, pd.DatetimeIndex
+    ):
+        raise ValueError("Portfolio and benchmark returns must have datetime indexes")
+
+    years = portfolio_returns.index.year.unique()
+    annual_results: list[AnnualBacktestResult] = []
+    for year in years:
+        portfolio_year_returns = portfolio_returns[portfolio_returns.index.year == year]
+        benchmark_year_returns = benchmark_returns[benchmark_returns.index.year == year]
+        if benchmark_year_returns.empty:
+            raise ValueError(f"No benchmark returns available for {year}")
+
+        annual_results.append(
+            AnnualBacktestResult(
+                year=int(year),
+                portfolio_cum_return=float((portfolio_year_returns.cumsum().apply(np.exp)).iloc[-1]),
+                benchmark_cum_return=float((benchmark_year_returns.cumsum().apply(np.exp)).iloc[-1]),
+                portfolio_sharpe_ratio=float(get_sharpe_ratio(portfolio_year_returns)),
+                benchmark_sharpe_ratio=float(get_sharpe_ratio(benchmark_year_returns)),
+                portfolio_max_drawdown=float(get_max_drawdown(portfolio_year_returns)),
+                benchmark_max_drawdown=float(get_max_drawdown(benchmark_year_returns)),
+                portfolio_cvar_95=float(get_cvar(portfolio_year_returns)),
+                benchmark_cvar_95=float(get_cvar(benchmark_year_returns))
+            )
+        )
+    return annual_results
 
 
 class PortfolioBacktester:
@@ -244,6 +281,7 @@ class PortfolioBacktester:
 
       metrics = (portfolio_sharpe, benchmark_sharpe, portfolio_max_drawdown,
                  benchmark_max_drawdown, portfolio_cvar, benchmark_cvar)
+      
       if not all(np.isfinite(metric) for metric in metrics):
           raise ValueError("Backtest metrics could not be calculated from the supplied returns")
 
@@ -258,7 +296,8 @@ class PortfolioBacktester:
           benchmark_max_drawdown=float(benchmark_max_drawdown),
           portfolio_cvar_95=float(portfolio_cvar),
           benchmark_cvar_95=float(benchmark_cvar),
-          portfolio_category_allocation=category_weights
+          portfolio_category_allocation=category_weights,
+          rolling_annual_results=get_annual_backtest_reports(portfolio_returns_series, self.benchmark_returns)
       )
 
     def backtest(self) -> None:

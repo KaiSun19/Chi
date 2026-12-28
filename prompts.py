@@ -172,6 +172,13 @@ Portfolio iteration history (Previous iterations, including the constraints appl
 
 Latest portfolio report (The most recent portfolio composition, performance, risk profile and asset allocations): {latest_portfolio_report}
 
+MACROECONOMIC REGIME ANALYSIS: Analyse the annual backtest results alongside the corresponding annual FRED indicator values. Identify how portfolio performance (particularly rolling 12-month Sharpe, returns, drawdowns and CVaR) varied under different macroeconomic conditions. 
+Identify recurring relationships between indicator movements and portfolio performance, 
+then compare these historical relationships with the current macroeconomic outlook. Use these findings to guide constraint changes towards improving future risk-adjusted returns in the expected macroeconomic environment, 
+rather than simply optimising historical backtest performance. Distinguish observed historical relationships from speculative conclusions, and do not force constraint changes where the evidence is insufficient.
+
+Annual backtest results and corresponding FRED statistics by series ID with descriptions: {fred_stat_summary_with_backtest_results}
+
 Your objective
 
 Analyse the latest portfolio report alongside previous iterations to identify how constraint changes have influenced portfolio construction. Use these findings to refine the current constraints and encourage improvements in subsequent allocations.
