@@ -274,3 +274,55 @@ If historical iterations indicate that further constraint changes are unlikely t
 Your goal is to progressively improve portfolio construction through evidence-based constraint refinement, learning from the outcomes of previous iterations rather than repeatedly making speculative changes.
 
 """
+
+BATCH_NEWS_ANALYSIS_PROMPT = """
+You are a financial news analyst.
+
+Analyse the following news articles for the stock ticker:
+{ticker}
+
+For each article, return:
+
+1. topics:
+   Identify relevant financial and business topics.
+   Examples:
+   technology, earnings, financial_markets,
+   economy_macro, mergers_and_acquisitions,
+   products, real_estate, regulation,
+   analyst_ratings, management.
+
+   Assign each topic a relevance score from 0 to 1.
+
+2. overall_sentiment_score:
+   Score the overall implications of the article
+   for the specified company's stock.
+
+   -1.0 = Very bearish
+    0.0 = Neutral
+    1.0 = Very bullish
+
+3. overall_sentiment_label:
+   Bearish, Somewhat-Bearish, Neutral,
+   Somewhat-Bullish, Bullish.
+
+4. relevance:
+   How directly does this article relate to
+   the specified company?
+
+   0.0 = Unrelated
+   1.0 = Directly about the company.
+
+Important:
+- Return exactly one result per article, copying its
+  article_index.
+- Distinguish company-specific news from general
+  industry or market news.
+- Do not assume positive sentiment simply because
+  an article mentions a positive industry trend.
+- Base sentiment on the likely implications for
+  the specified company.
+- Do not invent information absent from the article.
+
+Articles:
+{articles}
+"""

@@ -2,6 +2,12 @@ from classes import FredIndicator
 
 IS_TESTING = True
 
+COUNTRY_CURRENCY = {
+    "US": "USD",
+    "CA": "CAD",
+    "GB": "GBP",
+}
+
 FRED_INDICATORS: dict[str, FredIndicator] = {
 
     # Inflation (3)

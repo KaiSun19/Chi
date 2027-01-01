@@ -1,4 +1,3 @@
-from datetime import datetime , time as datetimeTime
 from typing import List, Literal, cast
 from langgraph.prebuilt import ToolNode
 import pandas as pd
@@ -9,19 +8,20 @@ import json
 from dotenv import load_dotenv
 from pydantic import SecretStr
 from langchain_core.runnables import RunnableConfig
-from sqlalchemy import JSON
 
 from classes import Filter, FredIndicatorWithData, FredMetadataResponse, FredSeriesObservationFiltered, FredSeriesResponse, FredSeriesStatSummary, NewsResponse, MacroReportOutput, PortfolioConstraint, PortfolioConstraintsOutput, PortfolioReport, ScanResponse, SummarizationGraphState, OverallGraphState
 from constants import ALL_FRED_INDICATORS_SERIES_IDS, CONSTRAINT_DESCS, ETF_TICKERS, FRED_INDICATORS, IS_TESTING
+from stock_report_builder import build_stock_report
 from graph_states import AllocatorGraphState, OrchestratorGraphState
 from portfolio_backtester import PortfolioBacktester
 from prompts import BACKTEST_REPORT_PROMPT, CONSTRAINT_ITERATION_PROMPT, SUMMARY_PROMPT, MACROECONOMIC_REPORT_PROMPT
-from utils import compute_fred_stat_summary, get_returns_df_from_prices, get_stock_prices
+from utils import compute_fred_stat_summary, get_returns_df_from_prices
 
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
+
 
 SCREENER_FILTERS: List[Filter] = [
     {"field": "market_cap", "operator": ">", "value": 1e10},
@@ -396,15 +396,21 @@ if __name__ == "__main__":
     openai_api_key = os.getenv("OPENAI_API_KEY")
     anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")
     fred_api_key = os.getenv("FRED_API_KEY")
+    finnhub_api_key = os.getenv('FINNHUB_API_KEY')
+
     if not openai_api_key:
         raise ValueError("OPENAI_API_KEY is required")
     if not anthropic_api_key:
         raise ValueError("ANTHROPIC_API_KEY is required")
     if not fred_api_key:
         raise ValueError("FRED_API_KEY is required")
+    if not finnhub_api_key:
+        raise ValueError('FINNHUB_API_KEY is required')
 
     openai_secret = SecretStr(openai_api_key)
     anthropic_secret = SecretStr(anthropic_api_key)
+
+    summarization_llm = ChatOpenAI(model="gpt-6-luna", api_key=openai_secret)
 
     analyst_llm = ChatOpenAI(model="gpt-5.6-luna", api_key=openai_secret)
     orchestrator_llm = ChatAnthropic(
@@ -419,30 +425,30 @@ if __name__ == "__main__":
     benchmark_price_5y = pd.read_pickle('mock_data/spy_5y_close_prices.pkl')
     allocator_graph = build_allocator_graph()
     
-    # ticker = "ORCL"
+    ticker = "ORCL"
 
-    # with open('mock_data/stock_report.json', 'r', encoding='utf-8') as file:
-    #     stock_report = json.load(file)
+    with open('mock_data/stock_report.json', 'r', encoding='utf-8') as file:
+        stock_report = json.load(file)
 
-    # builder = StateGraph(OverallGraphState)
-    # builder.add_node(
-    #     "summarize_reports",
-    #     lambda state: summarize_reports(analyst_llm, cast(OverallGraphState, state)),
-    # )
-    # builder.add_edge(START, "summarize_reports")
-    # builder.add_edge("summarize_reports", END)
+    builder = StateGraph(OverallGraphState)
+    builder.add_node(
+        "summarize_reports",
+        lambda state: summarize_reports(analyst_llm, cast(OverallGraphState, state)),
+    )
+    builder.add_edge(START, "summarize_reports")
+    builder.add_edge("summarize_reports", END)
 
-    # graph = builder.compile()
+    graph = builder.compile()
 
-    # thread = {"configurable": {"thread_id": "1"}}
+    thread = {"configurable": {"thread_id": "1"}}
 
-    # summarization_state = cast(
-    #     OverallGraphState,
-    #     graph.invoke(
-    #         cast(OverallGraphState, {"stock_reports": [stock_report]}),
-    #         config=cast(RunnableConfig, thread),
-    #     ),
-    # )
+    summarization_state = cast(
+        OverallGraphState,
+        graph.invoke(
+            cast(OverallGraphState, {"stock_reports": [stock_report]}),
+            config=cast(RunnableConfig, thread),
+        ),
+    )
 
     all_fred_series_data = fetch_all_fred_series_data(fred_api_key)
 

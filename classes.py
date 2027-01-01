@@ -62,19 +62,44 @@ class NewsTopic(TypedDict):
     topic: str
     relevance_score: float | None
 
+
+class FinnhubNewsResult(TypedDict):
+    id: str
+    time_published: str
+    title: str
+    summary: str
+    source: str
+    category: str | None
+    url: str
+    
 class NewsResult(TypedDict):
     id: int
     time_published: str
     title: str
     summary: str
     source: str
-    source_domain: str
     category: str | None
     topics: list[NewsTopic]
     url: str
     overall_sentiment_score: float | None
     overall_sentiment_label: str | None
     relevance: float | None
+
+class TopicAnalysis(BaseModel):
+    topic: str
+    relevance_score: float = Field(description="Topic relevance from 0 to 1")
+
+class ArticleAnalysis(BaseModel):
+    article_index: int = Field(description="The article_index of the analysed article")
+    topics: list[TopicAnalysis]
+    overall_sentiment_score: float = Field(description="From -1.0 (very bearish) to 1.0 (very bullish)")
+    overall_sentiment_label: Literal[
+        "Bearish", "Somewhat-Bearish", "Neutral", "Somewhat-Bullish", "Bullish"
+    ]
+    relevance: float = Field(description="Relevance to the company from 0.0 to 1.0")
+
+class BatchNewsAnalysis(BaseModel):
+    articles: list[ArticleAnalysis]
 
 class NewsResponse(TypedDict):
     results: list[NewsResult]
@@ -88,23 +113,21 @@ class Filter(TypedDict):
     operator: Literal['<', '<=', '>', '>=', 'EQ', 'NEQ', 'IN', 'NOT_IN']
     value: str | int | float | bool | tuple[str | int | float | bool, ...]
 
-class TickerbotModel(BaseModel):
+class StockReportModel(BaseModel):
     model_config = ConfigDict(
         extra="ignore",          # Ignore fields we haven't added to the report yet
         populate_by_name=True,
     )
 
-class CompanyProfile(TickerbotModel):
+class CompanyProfile(StockReportModel):
     ticker: str
     name: str | None = None
-    sector: str | None = None
     industry: str | None = None
     country: str | None = None
     exchange: str | None = None
-    asset_type: str | None = None
     market_cap: float | None = None
 
-class Fundamentals(TickerbotModel):
+class Fundamentals(StockReportModel):
     revenue_ttm: float | None = None
     revenue_growth_yoy_pct: float | None = None
     eps: float | None = None
@@ -119,7 +142,7 @@ class Fundamentals(TickerbotModel):
     profit_margin_ttm: float | None = None
     free_cash_flow: float | None = None
 
-class FinancialHealth(TickerbotModel):
+class FinancialHealth(StockReportModel):
     total_debt: float | None = None
     cash_and_short_term_investments: float | None = None
     assets: float | None = None
@@ -128,9 +151,8 @@ class FinancialHealth(TickerbotModel):
     current_ratio: float | None = None
     debt_to_equity: float | None = None
 
-class Valuation(TickerbotModel):
+class Valuation(StockReportModel):
     price: float | None = None
-    price_source: str | None = None
     enterprise_value: float | None = None
 
     pe_ratio: float | None = None
@@ -139,7 +161,7 @@ class Valuation(TickerbotModel):
     price_to_sales: float | None = None
     ev_to_ebitda: float | None = None
 
-class TechnicalAnalysis(TickerbotModel):
+class TechnicalAnalysis(StockReportModel):
     # Price performance
     change_1d_pct: float | None = None
     change_1w_pct: float | None = None
@@ -174,7 +196,7 @@ class TechnicalAnalysis(TickerbotModel):
     from_52w_high_pct: float | None = None
     position_in_52w_range_pct: float | None = None
 
-class EarningsAndAnalysts(TickerbotModel):
+class EarningsAndAnalysts(StockReportModel):
     earnings_date: str | None = None
     last_earnings_date: str | None = None
 
@@ -190,8 +212,10 @@ class EarningsAndAnalysts(TickerbotModel):
     analyst_consensus_rating: str | None = None
     analyst_consensus_target_price: float | None = None
     analyst_target_upside_pct: float | None = None
+    analyst_target_downside_pct: float | None = None
+    analyst_ratings_count: int | None = None
 
-class OwnershipAndDividends(TickerbotModel):
+class OwnershipAndDividends(StockReportModel):
     shares_outstanding: float | None = None
     float_shares: float | None = None
 
@@ -203,17 +227,26 @@ class OwnershipAndDividends(TickerbotModel):
     institutions_pct: float | None = None
     dividend_yield: float | None = None
 
-class BusinessExposure(TickerbotModel):
-    revenue_by_product: list[dict[str, Any]] = Field(default_factory=list)
-    revenue_by_geography: list[dict[str, Any]] = Field(default_factory=list)
 
-    @field_validator("revenue_by_product", "revenue_by_geography", mode="before")
+class SegmentExposure(BaseModel):
+    name: str | None = None
+    share: float | None = None
+    revenue: float | None = None
+    currency: str | None = None
+    period_end: str | None = None
+    fiscal_year: int | None = None
+    period_type: str | None = None
+
+class BusinessExposure(StockReportModel):
+    revenue_by_product: list[SegmentExposure] = Field(default_factory=list)
+
+    @field_validator("revenue_by_product", mode="before")
     @classmethod
     def _none_to_empty_list(cls, v: Any) -> Any:
         return [] if v is None else v
 
 
-class StockReport(TickerbotModel):
+class StockReport(StockReportModel):
     ticker: str | None = None
     company_profile: CompanyProfile
     fundamentals: Fundamentals = Field(default_factory=Fundamentals)

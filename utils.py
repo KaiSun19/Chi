@@ -10,11 +10,15 @@ import numpy as np
 from sklearn.linear_model import LinearRegression
 
 from classes import FredSeriesObservationFiltered, FredSeriesStatSummary, StockReport, CompanyProfile, Fundamentals, FinancialHealth, Valuation, TechnicalAnalysis, EarningsAndAnalysts, OwnershipAndDividends, BusinessExposure, NewsResult
+from constants import COUNTRY_CURRENCY
 from typing import Any, List, Literal, cast
 
 def set_env(var: str):
     if not os.environ.get(var):
         os.environ[var] = getpass.getpass(f"{var}: ")
+
+def get_currency_for_country(country: str | None) -> str | None:
+    return COUNTRY_CURRENCY.get(country.strip().upper()) if country else None
 
 def parse_stock_data_to_report(
     stock_data_result: dict[str, Any],

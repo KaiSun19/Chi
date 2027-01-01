@@ -1,401 +1,978 @@
 {
+  "ticker": "AVGO",
   "company_profile": {
-    "ticker": "ORCL",
-    "name": "Oracle Corp",
-    "sector": "Technology",
-    "industry": "Software - Infrastructure",
-    "country": "us",
-    "exchange": "NYSE",
-    "asset_type": "CS",
-    "market_cap": 384179573968.0
+    "ticker": "AVGO",
+    "name": "Broadcom Inc",
+    "industry": "Semiconductors",
+    "country": "US",
+    "exchange": "NASDAQ NMS - GLOBAL MARKET",
+    "market_cap": 1883403744570.0
   },
   "fundamentals": {
-    "revenue_ttm": 71776002000.0,
-    "revenue_growth_yoy_pct": 21.62,
-    "eps": 1.58,
-    "diluted_eps_ttm": 6.58,
-    "earnings_growth_yoy_pct": 54.50000000000001,
-    "gross_profit_ttm": 45906002000.0,
-    "gross_margin": 0.6003,
-    "operating_income_loss": 6728000000.0,
-    "operating_margin_ttm": 0.356,
-    "net_income_loss": 4760000000.0,
-    "profit_margin_ttm": 0.264,
-    "free_cash_flow": -28720000000.0
+    "revenue_ttm": 106531000000.0,
+    "revenue_growth_yoy_pct": 66.74910388654969,
+    "eps": null,
+    "diluted_eps_ttm": null,
+    "earnings_growth_yoy_pct": null,
+    "gross_profit_ttm": 73013000000.0,
+    "gross_margin": 0.6853685781603477,
+    "operating_income_loss": 54742000000.0,
+    "operating_margin_ttm": 0.513859815452779,
+    "net_income_loss": null,
+    "profit_margin_ttm": null,
+    "free_cash_flow": null
   },
   "financial_health": {
-    "total_debt": 125337000000.0,
-    "cash_and_short_term_investments": 37077000000.0,
-    "assets": 303259000000.0,
-    "liabilities": 236063000000.0,
-    "equity": 67196000000.0,
-    "current_ratio": 1.1708,
-    "debt_to_equity": 3.5131
+    "total_debt": 57223000000.0,
+    "cash_and_short_term_investments": 28624000000.0,
+    "assets": 203203000000.0,
+    "liabilities": 90715000000.0,
+    "equity": 112488000000.0,
+    "current_ratio": 2.9365802382620885,
+    "debt_to_equity": 0.5087031505582817
   },
   "valuation": {
-    "price": 123.225,
-    "price_source": "fair_value",
-    "enterprise_value": 462438246830.0,
-    "pe_ratio": 19.93,
-    "forward_pe": 14.18,
-    "peg_ratio": 0.43,
-    "price_to_sales": 5.2,
-    "ev_to_ebitda": 13.04
+    "price": 386.85,
+    "enterprise_value": 1879455170560.0,
+    "pe_ratio": 41.552094,
+    "forward_pe": 12.566418,
+    "peg_ratio": 0.94,
+    "price_to_sales": 17.372232,
+    "ev_to_ebitda": 29.421
   },
   "technical_analysis": {
-    "change_1d_pct": 4.4457,
-    "change_1w_pct": -6.5179,
-    "change_1m_pct": -14.1386,
-    "change_3m_pct": -23.0395,
-    "change_6m_pct": -36.8597,
-    "change_1y_pct": -50.6959,
-    "sma_20": 126.85,
-    "sma_50": 137.51,
-    "sma_200": 154.5344,
-    "from_sma_50_pct": -10.3883,
-    "from_sma_200_pct": -20.2604,
-    "rsi_14": 45.4158,
-    "macd_histogram": -0.484141,
-    "adx_14": 15.261448847673346,
-    "atr_pct": 6.4246,
-    "bollinger_width": 0.2295,
-    "relative_volume": 0.0079,
-    "avg_volume_30d": 37474400.0,
-    "high_52w": 250.25,
-    "low_52w": 109.21,
-    "from_52w_high_pct": -50.7592,
-    "position_in_52w_range_pct": 9.9369
+    "change_1d_pct": -1.7374,
+    "change_1w_pct": -3.2028,
+    "change_1m_pct": 13.1604,
+    "change_3m_pct": 12.5742,
+    "change_6m_pct": 7.3242,
+    "change_1y_pct": null,
+    "sma_20": 364.08,
+    "sma_50": 342.9256,
+    "sma_200": 370.7665,
+    "from_sma_50_pct": 12.8087,
+    "from_sma_200_pct": 4.3379,
+    "rsi_14": 55.987,
+    "macd_histogram": 2.2244,
+    "adx_14": 34.9677,
+    "atr_pct": 2.0134,
+    "bollinger_width": 0.3796,
+    "relative_volume": 0.495,
+    "avg_volume_30d": 28551201.0,
+    "high_52w": 481.57,
+    "low_52w": 291.53,
+    "from_52w_high_pct": -19.669,
+    "position_in_52w_range_pct": 50.1579
   },
   "earnings_and_analysts": {
-    "earnings_date": "2026-12-09T00:00:00.000Z",
-    "last_earnings_date": "2026-09-10T00:00:00.000Z",
-    "last_reported_eps": 1.63,
-    "last_eps_estimate": 1.39,
-    "last_earnings_surprise_pct": 17.2662,
-    "next_eps_estimate": 1.89,
-    "next_revenue_estimate": 21325430780.0,
+    "earnings_date": "2027-03-03",
+    "last_earnings_date": "2025-06-05",
+    "last_reported_eps": 1.58,
+    "last_eps_estimate": 1.56,
+    "last_earnings_surprise_pct": 1.06,
+    "next_eps_estimate": 3.82818,
+    "next_revenue_estimate": 38801644780.0,
     "eps_estimate_revision_up_30d": 1,
-    "eps_estimate_revision_down_30d": 3,
-    "analyst_consensus_rating": "buy",
-    "analyst_consensus_target_price": 243.65,
-    "analyst_target_upside_pct": 97.73
+    "eps_estimate_revision_down_30d": 1,
+    "analyst_consensus_rating": "Buy",
+    "analyst_consensus_target_price": 504.2839,
+    "analyst_target_upside_pct": 30.35644306578777,
+    "analyst_target_downside_pct": -9.525655938994447,
+    "analyst_ratings_count": 50
   },
   "ownership_and_dividends": {
-    "shares_outstanding": 3023736000.0,
-    "float_shares": 1862621375.0,
-    "short_interest": 46405138.0,
-    "short_float_pct": 2.4914,
-    "days_to_cover": 1.34,
-    "insiders_pct": 37.427,
-    "institutions_pct": 42.673,
-    "dividend_yield": 0.0166
+    "shares_outstanding": 4783976303.0,
+    "float_shares": 4726233709.0,
+    "short_interest": 63680572.0,
+    "short_float_pct": 1.3599999999999999,
+    "days_to_cover": 1.95,
+    "insiders_pct": 1.9539999999999997,
+    "institutions_pct": 79.52799999999999,
+    "dividend_yield": 74.0
   },
   "business_exposure": {
-    "revenue_by_product": [],
-    "revenue_by_geography": [
-      {
-        "name": "Americas",
-        "share": 0.7088,
-        "revenue": 13711000000,
-        "currency": "USD",
-        "period_end": "2026-08-31",
-        "fiscal_year": 2026,
-        "period_type": "quarterly",
-        "revenue_usd": 13711000000,
-        "fiscal_period": "Q1"
-      },
-      {
-        "name": "EMEA",
-        "share": 0.1926,
-        "revenue": 3726000000,
-        "currency": "USD",
-        "period_end": "2026-08-31",
-        "fiscal_year": 2026,
-        "period_type": "quarterly",
-        "revenue_usd": 3726000000,
-        "fiscal_period": "Q1"
-      },
-      {
-        "name": "Asia Pacific",
-        "share": 0.0986,
-        "revenue": 1908000000,
-        "currency": "USD",
-        "period_end": "2026-08-31",
-        "fiscal_year": 2026,
-        "period_type": "quarterly",
-        "revenue_usd": 1908000000,
-        "fiscal_period": "Q1"
-      }
-    ]
+    "revenue_by_product": []
   },
   "news": [
     {
-      "id": 4921005,
-      "time_published": "2026-11-11T05:26:51.000Z",
-      "title": "How Investors May Respond To F5 (FFIV) Oracle Cloud Security Deal",
-      "summary": "F5 and Oracle have announced a collaboration to integrate F5\u2019s web application and API protection into Oracle Cloud Infrastructure, aiming to enhance security for critical workloads. This deal supports F5's security narrative, aligning with increasing demand for application layer security. Analysts predict F5's revenue to grow by 8.1% annually over the next three years, with earnings potentially reaching US$1.0 billion by 2029, driven partly by this partnership and ongoing share buybacks.",
-      "source": "Simply Wall St",
-      "source_domain": "Simply Wall St",
-      "category": "General",
+      "id": 144984973,
+      "time_published": "2027-01-01T17:07:15Z",
+      "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
+      "summary": "Key TakeawaysBroadcom has reportedly agreed to lend Oracle up to $15. 7 billion for OpenAI’s custom chips, and Gil Luria says only Nvidia and Broadcom can keep up in financing customers.",
+      "source": "Yahoo",
+      "category": "company",
       "topics": [
         {
-          "topic": "earnings",
-          "relevance_score": 0.944376
+          "topic": "technology",
+          "relevance_score": 0.95
         },
         {
-          "topic": "technology",
-          "relevance_score": 0.81824
+          "topic": "products",
+          "relevance_score": 0.85
         },
         {
           "topic": "financial_markets",
-          "relevance_score": 0.743769
-        }
-      ],
-      "url": "https://simplywall.st/stocks/us/software/nasdaq-ffiv/f5/news/how-investors-may-respond-to-f5-ffiv-oracle-cloud-security-d",
-      "overall_sentiment_score": 0.2691,
-      "overall_sentiment_label": "Somewhat-Bullish",
-      "relevance": 0.828748
-    },
-    {
-      "id": 4914414,
-      "time_published": "2026-11-11T01:07:53.000Z",
-      "title": "Oracle breaks ground on $4.5 billion Nashville headquarters on East Bank",
-      "summary": "Oracle has officially broken ground on its $4.5 billion global headquarters in Nashville, a project significantly larger than its initial 2021 proposal. The 80-acre development along the Cumberland River will include offices, retail, and green space, alongside a pedestrian bridge, and is expected to create thousands of direct and induced jobs. Oracle emphasizes its long-term commitment to Nashville, aiming to integrate into the community and contribute to the city's growth, with public events scheduled to showcase their vision.",
-      "source": "News Channel 5 Nashville",
-      "source_domain": "News Channel 5 Nashville",
-      "category": "General",
-      "topics": [
-        {
-          "topic": "real_estate",
-          "relevance_score": 0.904124
-        },
-        {
-          "topic": "technology",
-          "relevance_score": 0.841299
-        },
-        {
-          "topic": "economy_macro",
-          "relevance_score": 0.736846
-        }
-      ],
-      "url": "https://www.newschannel5.com/news/oracle-breaks-ground-on-4-5-billion-nashville-headquarters-on-east-bank",
-      "overall_sentiment_score": 0.5279,
-      "overall_sentiment_label": "Bullish",
-      "relevance": 1.0
-    },
-    {
-      "id": 4907838,
-      "time_published": "2026-11-10T23:08:05.000Z",
-      "title": "Licensable picture: Guests examine a three-dimensional model of Oracle Corp.'s planned 82-acre Nashville world headquarters during a groundbreaking",
-      "summary": "The article describes a photograph showing guests examining a three-dimensional model of Oracle Corp.'s planned 82-acre Nashville world headquarters. This event took place during a groundbreaking ceremony for the company in Nashville on Tuesday, November 10, 2026. The image was provided by USA TODAY Network via Reuters Connect.",
-      "source": "Reuters Connect",
-      "source_domain": "Reuters Connect",
-      "category": "General",
-      "topics": [
-        {
-          "topic": "real_estate",
-          "relevance_score": 0.84384
-        },
-        {
-          "topic": "technology",
-          "relevance_score": 0.749093
-        }
-      ],
-      "url": "https://www.reutersconnect.com/item/guests-examine-a-three-dimensional-model-of-oracle-corps-planned-82-acre-nashville-world-headquarters-during-a-groundbreaking/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVVTQVRPREFZMzAzMjgxNTA",
-      "overall_sentiment_score": 0.299,
-      "overall_sentiment_label": "Somewhat-Bullish",
-      "relevance": 1.0
-    },
-    {
-      "id": 4913798,
-      "time_published": "2026-11-10T21:45:02.000Z",
-      "title": "Here's Why Oracle (ORCL) Fell More Than Broader Market",
-      "summary": "Oracle (ORCL) closed down 1.51% and has fallen 12.81% over the past month, underperforming the S&P 500. While the company projects strong revenue growth of 32.68% year-over-year to $21.31 billion, EPS is expected to decline 16.81% to $1.88. Oracle trades at a Forward P/E of 14.75, below its industry average, and holds a Zacks Rank of #3 (Hold) with a PEG ratio of 0.69.",
-      "source": "Zacks Investment Research",
-      "source_domain": "zacks.com",
-      "category": null,
-      "topics": [],
-      "url": "https://www.zacks.com/stock/news/3027577/here-s-why-oracle-orcl-fell-more-than-broader-market?cid=CS-ZC-FT-fundamental_analysis|yseop_template_6-3027577",
-      "overall_sentiment_score": null,
-      "overall_sentiment_label": null,
-      "relevance": 1.0
-    },
-    {
-      "id": 4931973,
-      "time_published": "2026-11-10T21:07:58.000Z",
-      "title": "Oracle Celebrates Groundbreaking on Future Global Headquarters in Nashville",
-      "summary": "Oracle has broken ground on its future global headquarters in Nashville, marking a significant investment in the city as a hub for cloud, AI, and healthcare technology. The new 78-acre campus, expected to open its first buildings in 2030, will create thousands of high-quality jobs and includes a $175 million investment in public infrastructure. This development underscores Oracle's commitment to job creation, community development, and collaborations with local academic and healthcare institutions in Tennessee.",
-      "source": "Oracle",
-      "source_domain": "Oracle",
-      "category": "General",
-      "topics": [
-        {
-          "topic": "real_estate",
-          "relevance_score": 0.843341
-        },
-        {
-          "topic": "technology",
-          "relevance_score": 0.800871
-        },
-        {
-          "topic": "life_sciences",
-          "relevance_score": 0.715896
-        },
-        {
-          "topic": "economy_fiscal",
-          "relevance_score": 0.634958
-        },
-        {
-          "topic": "finance",
-          "relevance_score": 0.630726
-        }
-      ],
-      "url": "https://www.oracle.com/news/announcement/oracle-celebrates-groundbreaking-on-future-global-headquarters-in-nashville-2026-11-10/",
-      "overall_sentiment_score": 0.8422,
-      "overall_sentiment_label": "Bullish",
-      "relevance": 1.0
-    },
-    {
-      "id": 4931721,
-      "time_published": "2026-11-10T19:33:00.000Z",
-      "title": "Oracle breaks ground on Nashville headquarters, pledges jobs and community investment",
-      "summary": "Oracle has broken ground on its new global headquarters in Nashville, a $4.5 billion riverfront development expected to create 8,500 permanent jobs by 2031. The project includes significant public infrastructure investment, such as a pedestrian bridge and public park, aimed at reshaping the city's economy and connecting to its existing health care industry. Despite prior layoffs and questions about job commitments, company leadership reaffirmed its long-term investment in Nashville.",
-      "source": "WZTV",
-      "source_domain": "WZTV",
-      "category": "General",
-      "topics": [
-        {
-          "topic": "real_estate",
-          "relevance_score": 0.808412
-        },
-        {
-          "topic": "technology",
-          "relevance_score": 0.806212
-        },
-        {
-          "topic": "economy_macro",
-          "relevance_score": 0.701387
-        },
-        {
-          "topic": "economy_fiscal",
-          "relevance_score": 0.616389
-        },
-        {
-          "topic": "life_sciences",
-          "relevance_score": 0.616623
-        }
-      ],
-      "url": "https://fox17.com/news/local/oracle-breaks-ground-on-nashville-headquarters-pledges-jobs-and-community-investment",
-      "overall_sentiment_score": 0.482,
-      "overall_sentiment_label": "Bullish",
-      "relevance": 1.0
-    },
-    {
-      "id": 4931568,
-      "time_published": "2026-11-10T18:28:00.000Z",
-      "title": "Oracle Corporation global headquarters breaks ground in Nashville",
-      "summary": "Oracle Corporation has officially broken ground on its new 82-acre global headquarters in Nashville. The ceremony was attended by key figures including Gov. Bill Lee, Nashville Mayor Freddie O\u2019Connell, and Oracle CEOs Mike Sicilia and Clay Magouyrk. The article provides numerous photos from the event, showcasing attendees examining models of the planned campus and speeches from dignitaries.",
-      "source": "The Tennessean",
-      "source_domain": "The Tennessean",
-      "category": "General",
-      "topics": [
-        {
-          "topic": "real_estate",
-          "relevance_score": 0.925794
-        },
-        {
-          "topic": "technology",
-          "relevance_score": 0.823893
-        },
-        {
-          "topic": "economy_fiscal",
-          "relevance_score": 0.624346
-        }
-      ],
-      "url": "https://www.tennessean.com/picture-gallery/news/2026/11/10/photos-from-the-oracle-global-headquarters-groundbreaking-ceremony-in-nashville/92715248007/",
-      "overall_sentiment_score": 0.5227,
-      "overall_sentiment_label": "Bullish",
-      "relevance": 1.0
-    },
-    {
-      "id": 4931177,
-      "time_published": "2026-11-10T16:38:06.000Z",
-      "title": "Steve Eisman: Oracle Could Suffer if OpenAI 'Demise' Causes US Recession",
-      "summary": "Steve Eisman, known for predicting the 2008 housing crash, believes there's a 70% chance the AI boom will end in a bear market or worse, potentially triggering a U.S. recession. He highlights that Oracle (NYSE:ORCL) could be vulnerable if OpenAI struggles, as roughly half of Oracle's $664 billion contracted backlog is tied to OpenAI. Eisman also points to excessive capital expenditure in AI infrastructure and competition from cheaper models as significant risks, while favoring companies that supply AI's \"picks and shovels\" like Nvidia (NASDAQ:NVDA) and Micron Technology (NASDAQ:MU).",
-      "source": "Benzinga",
-      "source_domain": "Benzinga",
-      "category": "General",
-      "topics": [
-        {
-          "topic": "financial_markets",
-          "relevance_score": 0.924142
-        },
-        {
-          "topic": "technology",
-          "relevance_score": 0.820582
-        },
-        {
-          "topic": "economy_macro",
-          "relevance_score": 0.708827
+          "relevance_score": 0.8
         },
         {
           "topic": "earnings",
-          "relevance_score": 0.643541
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "competition",
+          "relevance_score": 0.7
+        },
+        {
+          "topic": "financing",
+          "relevance_score": 0.65
         }
       ],
-      "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63104820/eisman-ai-bear-market",
-      "overall_sentiment_score": 0.1191,
+      "url": "https://www.tikr.com/blog/ai-compute-is-really-a-race-of-two-nvidia-and-broadcom-per-gil-luria-so-where-does-that-leave-amd?ref=yahoofinance&tlnk=yf-270101-jqqv52pr&.tsrc=rss",
+      "overall_sentiment_score": 0.45,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.9
+    },
+    {
+      "id": 144984974,
+      "time_published": "2027-01-01T17:05:45Z",
+      "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+      "summary": "Revenue more than doubled, yet the stock tumbled, and now a probe, a credit downgrade, and a customer's surprising praise collide. What should someone near retirement do with a pile of NVIDIA shares?",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.45
+        },
+        {
+          "topic": "competition",
+          "relevance_score": 0.4
+        }
+      ],
+      "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-rigorous-about-consistent-pricing-says-elon-musk-nvda-sank-27-in-2026-heres-what-it-means-for-a-64-year-old-with-200000-in-nvidia/",
+      "overall_sentiment_score": 0.05,
       "overall_sentiment_label": "Neutral",
-      "relevance": 0.980124
+      "relevance": 0.35
     },
     {
-      "id": 4884564,
-      "time_published": "2026-11-10T15:23:45.000Z",
-      "title": "Oracle Stock Hovers Around the Flatline: What's Going On?",
-      "summary": "Oracle Corp. (NYSE: ORCL) shares are trading flat despite two analysts reiterating bullish ratings. Bernstein maintains an Outperform rating and a $325 price target, citing Oracle as a long-term AI winner with improved economics. KeyBanc maintains an Overweight rating and a $300 price target, highlighting election risks at the local level that could impact Oracle's OCI buildout.",
-      "source": "Benzinga",
-      "source_domain": "Benzinga",
-      "category": "General",
+      "id": 144984989,
+      "time_published": "2027-01-01T16:27:38Z",
+      "title": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP",
+      "summary": "A brutal quarter flattened nearly every major semiconductor name, yet two companies with almost nothing in common escaped. One builds AI silicon for hyperscalers, the other sells to carmakers and factories. Their paths to safety split sharply.",
+      "source": "Yahoo",
+      "category": "company",
       "topics": [
         {
-          "topic": "financial_markets",
-          "relevance_score": 0.903473
+          "topic": "earnings",
+          "relevance_score": 1.0
         },
         {
           "topic": "technology",
-          "relevance_score": 0.825748
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "dividends_and_buybacks",
+          "relevance_score": 0.75
+        }
+      ],
+      "url": "https://247wallst.com/investing/2027/01/01/the-chip-crash-spared-just-4-of-21-stocks-led-by-broadcom-and-nxp/",
+      "overall_sentiment_score": 0.82,
+      "overall_sentiment_label": "Bullish",
+      "relevance": 1.0
+    },
+    {
+      "id": 144984290,
+      "time_published": "2027-01-01T14:37:14Z",
+      "title": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest",
+      "summary": "Nvidia doubled its quarterly revenue, yet the stock just suffered its worst quarter in years and fewer analysts are cheering. One reading says the market is wrong, the other says the bargain price is a trap. Which one 2027 proves right matters.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.45
+        },
+        {
+          "topic": "competition",
+          "relevance_score": 0.4
         },
         {
           "topic": "earnings",
-          "relevance_score": 0.722444
-        },
-        {
-          "topic": "ipo",
-          "relevance_score": 0.649892
+          "relevance_score": 0.3
         }
       ],
-      "url": "https://www.benzinga.com/trading-ideas/movers/26/11/63096756/oracle-stock-hovers-around-the-flatline-whats-going-on",
-      "overall_sentiment_score": 0.2357,
+      "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-at-9-3-times-forward-earnings-and-wall-street-is-losing-interest/",
+      "overall_sentiment_score": 0.15,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.3
+    },
+    {
+      "id": 144985223,
+      "time_published": "2027-01-01T13:22:22Z",
+      "title": "Year Ahead 2027: Upgrading SPY To Buy, Lower Rates, And Three Top Picks",
+      "summary": "The bull case for SPY: core CPI could fall to 2.08% in 2027, pricing out expected Fed hikes and supporting equities; shelter inflation stays sticky.",
+      "source": "SeekingAlpha",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "analyst_ratings",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "economy_macro",
+          "relevance_score": 0.65
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.4
+        }
+      ],
+      "url": "https://seekingalpha.com/article/4981446-year-ahead-2027-upgrading-spy-to-buy-lower-rates-and-3-top-picks",
+      "overall_sentiment_score": 0.65,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.7
+    },
+    {
+      "id": 144983386,
+      "time_published": "2027-01-01T13:07:07Z",
+      "title": "Oracle (ORCL) Stock May Be 41% Undervalued Despite Fresh AI Chip Financing",
+      "summary": "Oracle has had a rough year in the market, and the slide in 2026 has put a spotlight squarely on one question for investors. Is the current share price properly reflecting what the company’s cash flows can support over time, or has sentiment moved further than the underlying economics justify? Year to date the stock has fallen 43.3%, which puts a sharp reset in expectations on the table and raises the stakes for what Oracle’s cash generation can bear. Big spending commitments on AI...",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.45
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.3
+        },
+        {
+          "topic": "financing_risk",
+          "relevance_score": 0.35
+        }
+      ],
+      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-stock-may-41-130707472.html",
+      "overall_sentiment_score": -0.1,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.25
+    },
+    {
+      "id": 144982868,
+      "time_published": "2027-01-01T12:55:32Z",
+      "title": "Own Nvidia? Its Recovery Waits On Trust, Not Rates",
+      "summary": "If you own Nvidia, it's natural to blame rates for the slide since early October. Long-term rates are up for the year, and expensive growth stocks are supposed to suffer when that happens. Nvidia's own numbers don't fit that story. The stock has lost about 43% since its Oct 6 high, and all of that came from investors paying less for each dollar of profit, while the 10-year Treasury yield actually slipped. So we don't think a recovery is waiting on the Fed. It's waiting on investors to trust Nvid",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.4
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.25
+        }
+      ],
+      "url": "https://www.trefis.com/stock/nvda/articles/640688/own-nvidia-its-recovery-waits-on-trust-not-rates/2026-12-31",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.1
+    },
+    {
+      "id": 144981774,
+      "time_published": "2027-01-01T12:35:49Z",
+      "title": "Will JPMorgan's JEPQ Hold Up When Stocks Fall?",
+      "summary": "Many people who live off their savings hold the JPMorgan Nasdaq Equity Premium Income ETF (JEPQ), a fund that trades like a stock and holds big companies listed on the Nasdaq, the market where many tech giants trade. It is sold as an income fund. Over the past 12 months it paid out about 12.8% of today's price, so owners lean on it for steady money.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.35
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.25
+        }
+      ],
+      "url": "https://www.trefis.com/stock/jepq/articles/640841/will-jpmorgan-s-jepq-hold-up-when-stocks-fall/2026-12-31",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.08
+    },
+    {
+      "id": 144980768,
+      "time_published": "2027-01-01T11:37:18Z",
+      "title": "Latest News In AI Chips - Geopolitical Factors Impact AI Chip Stocks",
+      "summary": "Recent developments in the AI chips sector have highlighted significant market dynamics, as seen in the case of Advanced Micro Devices, Inc. (AMD). A report by Hunterbrook Media raised concerns over AMD's exposure to China, leading to a considerable decline of 7.7% in the company's stock value. This incident has prompted legal scrutiny by the Rosen Law Firm investigating potential securities claims on behalf of AMD shareholders. The situation underscores how geopolitical factors and market...",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.4
+        },
+        {
+          "topic": "partnerships",
+          "relevance_score": 0.45
+        }
+      ],
+      "url": "https://finance.yahoo.com/technology/ai/articles/latest-news-ai-chips-geopolitical-113718696.html",
+      "overall_sentiment_score": 0.1,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.55
+    },
+    {
+      "id": 144980746,
+      "time_published": "2027-01-01T11:16:33Z",
+      "title": "Forget Google: Broadcom Is the Real Winner if Google’s TPUs Match Nvidia’s Chip Volumes in 2027",
+      "summary": "Key TakeawaysBroadcom (AVGO) supplies custom AI chips to Alphabet (GOOG), whose Google unit reportedly expects its 2027 chip production volumes to roughly match Nvidia (NVDA). Advanced Micro Devices (AMD) is also benefiting from demand for alternative AI processors.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "earnings",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "partnerships",
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.7
+        },
+        {
+          "topic": "analyst_ratings",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "financing_risk",
+          "relevance_score": 0.8
+        }
+      ],
+      "url": "https://www.tikr.com/blog/forget-google-broadcom-is-the-real-winner-if-googles-tpus-match-nvidias-chip-volumes-in-2027?ref=yahoofinance&tlnk=yf-270101-j6ff5wxp&.tsrc=rss",
+      "overall_sentiment_score": 0.2,
       "overall_sentiment_label": "Somewhat-Bullish",
       "relevance": 1.0
     },
     {
-      "id": 4882940,
-      "time_published": "2026-11-10T14:30:02.000Z",
-      "title": "Down 40% in 2026, Is it Time to Buy Oracle Stock on the Dip?",
-      "summary": "Oracle stock has declined 40% in 2026, marking its worst year since 2001. Despite the significant drop, the company continues aggressive spending to meet strong customer demand for its services. The article examines whether this dip presents a buying opportunity for investors.",
-      "source": "The Motley Fool",
-      "source_domain": "fool.com",
-      "category": null,
-      "topics": [],
-      "url": "https://www.fool.com/investing/2026/11/10/down-40-in-2026-is-it-time-to-buy-oracle-stock-on-the-dip/?source=iedfolrf0000001",
-      "overall_sentiment_score": null,
-      "overall_sentiment_label": null,
+      "id": 144980764,
+      "time_published": "2027-01-01T10:17:02Z",
+      "title": "President Trump's Portfolio Sells Broadcom Stock and Buys an AI Stock That Could Soar More Than 60%",
+      "summary": "Broadcom and Nvidia are benefiting from artificial intelligence spending, but Wall Street sees far more upside in Nvidia.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "earnings",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "analyst_ratings",
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.65
+        }
+      ],
+      "url": "https://www.fool.com/investing/2027/01/01/president-trump-sells-broadcom-stock-buy-ai-stock-soar-60/",
+      "overall_sentiment_score": -0.15,
+      "overall_sentiment_label": "Somewhat-Bearish",
+      "relevance": 0.9
+    },
+    {
+      "id": 144980315,
+      "time_published": "2027-01-01T08:35:01Z",
+      "title": "I'm Picking the Best Stock in Every Sector for 2027. Here's My Top Technology Stock.",
+      "summary": "ASML is expensive for all the right reasons.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.5
+        },
+        {
+          "topic": "analyst_ratings",
+          "relevance_score": 0.35
+        }
+      ],
+      "url": "https://www.fool.com/investing/2027/01/01/i-m-picking-the-best-stock-in-every-sector-for-2027-here-s-my-top-technology-stock/",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.2
+    },
+    {
+      "id": 144977593,
+      "time_published": "2027-01-01T02:30:05Z",
+      "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
+      "summary": "Quick Read Michael Burry compared Broadcom, Marvell Technology and Google as potential beneficiaries of growing demand for custom AI chips, highlighting the competition to supply the infrastructure behind artificial intelligence. The discussion reflects a shift toward custom silicon as major...",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "analyst_ratings",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.75
+        }
+      ],
+      "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html",
+      "overall_sentiment_score": 0.55,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.95
+    },
+    {
+      "id": 144977841,
+      "time_published": "2026-12-31T23:44:00Z",
+      "title": "ETY: Very Attractive Price, But Substantial Tech Exposure Poses Risks In 2027",
+      "summary": "Eaton Vance Tax-Managed Diversified Equity Income Fund's heavy technology exposure could pressure returns as rising rates and AI capital-spending concerns weigh on the sector.",
+      "source": "SeekingAlpha",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.65
+        },
+        {
+          "topic": "economy_macro",
+          "relevance_score": 0.35
+        }
+      ],
+      "url": "https://finnhub.io/api/news?id=682af7a9bc3e110785a2e0f7dcfc890dcdf0a692d6523fc1e8616bdb9f2b0917",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.0
+    },
+    {
+      "id": 144973446,
+      "time_published": "2026-12-31T21:20:25Z",
+      "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
+      "summary": "Key TakeawaysBroadcom (AVGO) reportedly agreed to lend Oracle (ORCL) up to $15. 7 billion at a fixed 5.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "earnings",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "analyst_ratings",
+          "relevance_score": 0.65
+        }
+      ],
+      "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw&.tsrc=rss",
+      "overall_sentiment_score": -0.25,
+      "overall_sentiment_label": "Somewhat-Bearish",
       "relevance": 1.0
+    },
+    {
+      "id": 144973467,
+      "time_published": "2026-12-31T21:08:35Z",
+      "title": "Why Credo Technology Group Holding (CRDO) Is Getting Attention Today",
+      "summary": "Why this boardroom shift matters for Credo Technology Group Holding Credo Technology Group Holding (CRDO) has refreshed its board, bringing in veteran semiconductor executive David Jeffrey Richardson as an independent director while co founder Yat Tung Lam steps off the board and moves into a regional operating role. Richardson’s resume stretches from senior leadership at LSI Corporation, now part of Broadcom, to earlier roles at Intel, Altera, Chips and Technologies, and Amdahl. That mix of...",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "management",
+          "relevance_score": 0.25
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.2
+        }
+      ],
+      "url": "https://finance.yahoo.com/markets/stocks/articles/why-credo-technology-group-holding-210835166.html",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.12
+    },
+    {
+      "id": 144973464,
+      "time_published": "2026-12-31T21:07:56Z",
+      "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
+      "summary": "Broadcom (NasdaqGS: AVGO) and Marvell are facing severe supply constraints for AI data center chips produced by TSMC. Customers are reportedly being quoted delivery lead times of up to two years for certain Broadcom and Marvell AI accelerators. The bottleneck is linked to limited high end capacity at TSMC and slower than expected expansion of advanced manufacturing facilities. The extended Broadcom AI chip wait times matter, but investors should weigh them alongside the rest of the...",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "supply_chain",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.45
+        }
+      ],
+      "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html",
+      "overall_sentiment_score": 0.1,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.98
+    },
+    {
+      "id": 144973465,
+      "time_published": "2026-12-31T20:37:15Z",
+      "title": "OpenAI’s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
+      "summary": "Key TakeawaysBroadcom (AVGO) reportedly agreed to lend a customer up to $15. 7 billion to purchase OpenAI’s custom Jalapeño chips.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.7
+        },
+        {
+          "topic": "earnings",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "credit_financing",
+          "relevance_score": 0.7
+        }
+      ],
+      "url": "https://www.tikr.com/blog/openais-own-chips-just-got-15-7-billion-of-broadcom-financing-amd-has-a-big-problem?ref=yahoofinance&tlnk=yf-261231-rhrj9pm3&.tsrc=rss",
+      "overall_sentiment_score": 0.55,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.9
+    },
+    {
+      "id": 144973468,
+      "time_published": "2026-12-31T20:15:06Z",
+      "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
+      "summary": "If you have stopped working, or will soon, and much of your savings sits in a traditional IRA, the last days of the year decide this year's Roth conversion. What moves before the year ends counts as this year's income. The common advice is to convert up to the top of your tax bracket. That is a start, but the right amount also turns on your low-income years, Medicare, and what your children would pay on an inherited IRA.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "personal_finance",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "taxation",
+          "relevance_score": 0.9
+        }
+      ],
+      "url": "https://www.trefis.com/stock/spy/articles/640824/roth-conversion-sweet-spot-medicare-costs-more-above-218-000/2026-12-31",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.0
+    },
+    {
+      "id": 144972583,
+      "time_published": "2026-12-31T18:36:36Z",
+      "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
+      "summary": "Key TakeawaysArista Networks is up 74. 2% in 2026 near record highs, though Cisco did even better at 80.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.5
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.35
+        }
+      ],
+      "url": "https://www.tikr.com/blog/arista-is-up-74-in-2026-at-record-highs-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261231-pc9mqv48&.tsrc=rss",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.25
+    },
+    {
+      "id": 144972582,
+      "time_published": "2026-12-31T18:26:59Z",
+      "title": "In 2028, Anthropic “Will Be Broadcom’s Largest Customer,” per Gil Luria. Broadcom’s Growth Now Rides on Two AI Labs",
+      "summary": "Key TakeawaysOracle lined up a secured loan of up to $15. 7 billion at a fixed 5.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "earnings",
+          "relevance_score": 0.78
+        },
+        {
+          "topic": "economy_macro",
+          "relevance_score": 0.25
+        },
+        {
+          "topic": "financial_risk",
+          "relevance_score": 0.9
+        }
+      ],
+      "url": "https://www.tikr.com/blog/in-2028-anthropic-will-be-broadcoms-largest-customer-per-gil-luria-broadcoms-growth-now-rides-on-two-ai-labs?ref=yahoofinance&tlnk=yf-261231-75hrr8wq&.tsrc=rss",
+      "overall_sentiment_score": 0.18,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 1.0
+    },
+    {
+      "id": 144972574,
+      "time_published": "2026-12-31T17:55:08Z",
+      "title": "Broadcom’s Reported $15.7B Oracle Deal Locks Out Nvidia—Buy the Custom Silicon Breakout",
+      "summary": "A reported financing facility could hand Broadcom locked-in volume while Nvidia sits on the sidelines. But a $50 billion guarantee exposure and an unconfirmed link lurk beneath the bull case. Can the stock really deliver a 2027 breakout?",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "earnings",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "financial_risk",
+          "relevance_score": 0.7
+        }
+      ],
+      "url": "https://247wallst.com/investing/2026/12/31/broadcoms-reported-15-7b-oracle-deal-locks-out-nvidia-buy-the-custom-silicon-breakout/",
+      "overall_sentiment_score": 0.72,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 1.0
+    },
+    {
+      "id": 144974176,
+      "time_published": "2026-12-31T16:47:58Z",
+      "title": "Why Samsung Could Be the Next Big Catalyst for Broadcom Stock",
+      "summary": "Wedbush believes Broadcom's reported Samsung packaging tests could help secure capacity for next-generation AI chips.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.65
+        }
+      ],
+      "url": "https://www.barchart.com/story/news/9496388/why-samsung-could-be-the-next-big-catalyst-for-broadcom-stock",
+      "overall_sentiment_score": 0.4,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.95
+    },
+    {
+      "id": 144971724,
+      "time_published": "2026-12-31T16:12:30Z",
+      "title": "OpenAI Is Getting Its Own Chips. CoreWeave Holds Up to $22.4 Billion of Its Contracts",
+      "summary": "Key TakeawaysBroadcom is lending OpenAI’s new landlord up to $15. 7 billion to buy Jalapeño, the chip Broadcom custom-designed with OpenAI, The Information reported.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "financial_risk",
+          "relevance_score": 0.6
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.5
+        }
+      ],
+      "url": "https://www.tikr.com/blog/openai-is-getting-its-own-chips-coreweave-holds-up-to-22-4-billion-of-its-contracts?ref=yahoofinance&tlnk=yf-261231-prqg257c&.tsrc=rss",
+      "overall_sentiment_score": 0.12,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.72
+    },
+    {
+      "id": 144971736,
+      "time_published": "2026-12-31T15:54:56Z",
+      "title": "How Much Does a Couple Need Invested to Live on $7,000 a Month? After Social Security, About $800,000 Split Between a Vanguard Dividend Fund and Goldman’s GPIX",
+      "summary": "Social Security quietly handles nearly half of a $7,000 monthly retirement budget, but the leftover gap is where couples stumble. Two very different funds, one calm and one high-paying, each cover the other's weakness.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.35
+        },
+        {
+          "topic": "dividends",
+          "relevance_score": 0.3
+        }
+      ],
+      "url": "https://247wallst.com/personal-finance/2026/12/31/how-much-does-a-couple-need-invested-to-live-on-7000-a-month-after-social-security-about-800000-split-between-a-vanguard-dividend-fund-and-goldmans-gpix/",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.08
+    },
+    {
+      "id": 144970681,
+      "time_published": "2026-12-31T15:45:06Z",
+      "title": "Broadcom, Marvell Can’t Keep Up With Demand for Key AI Chips, Leaving Some Buyers Waiting Up to 2 Years",
+      "summary": "Some companies that order a key AI data center chip today may not get it until the end of 2028, according to research firm TrendForce.The chips clean up the signals AI servers send each other over fiber-optic cable. Only Broadcom...",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "supply_chain",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.35
+        }
+      ],
+      "url": "https://finnhub.io/api/news?id=0ec1797b3316ef67bf2d79137047b0eef12a26fbd4152cb62c6db447e3f7b2cc",
+      "overall_sentiment_score": 0.7,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.95
+    },
+    {
+      "id": 144970686,
+      "time_published": "2026-12-31T15:16:33Z",
+      "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Jalapeño Chips. Cerebras Is the Real Loser",
+      "summary": "Key TakeawaysBroadcom (AVGO) reportedly agreed to provide Oracle (ORCL) with up to $15. 7 billion in secured financing for OpenAI’s Jalapeño chips.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "financials",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "business_financing",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "competition",
+          "relevance_score": 0.65
+        },
+        {
+          "topic": "credit_risk",
+          "relevance_score": 0.6
+        }
+      ],
+      "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-jalapeno-chips-cerebras-is-the-real-loser?ref=yahoofinance&tlnk=yf-261231-fc9h37fx&.tsrc=rss",
+      "overall_sentiment_score": 0.2,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.8
+    },
+    {
+      "id": 144970650,
+      "time_published": "2026-12-31T15:05:21Z",
+      "title": "Markets wrap up trading year, restaurant bankruptcies surge in 2026",
+      "summary": "Yahoo Finance Executive Editor Brian Sozzi looks back on the floundering restaurant industry after a year full of franchise closures and bankruptcies for various fast food brands. Slatestone Wealth Partner and Chief Market Strategist, Kace Capital Advisors Founder and CEO Kenny Polcari, joins Sozzi for a 1-on-1 to discuss the past year in the markets, a look ahead to 2027, and what investing resolutions you can make for the future.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.65
+        },
+        {
+          "topic": "economy_macro",
+          "relevance_score": 0.45
+        }
+      ],
+      "url": "https://finance.yahoo.com/video/markets-wrap-up-trading-year-restaurant-bankruptcies-surge-in-2026-150521008.html",
+      "overall_sentiment_score": -0.15,
+      "overall_sentiment_label": "Somewhat-Bearish",
+      "relevance": 0.15
+    },
+    {
+      "id": 144970651,
+      "time_published": "2026-12-31T14:58:48Z",
+      "title": "Amazon is outperforming its hyperscaler rivals: 3 things to watch in 2027",
+      "summary": "Amazon (AMZN) shares are up 19% year-to-date, outperforming its hyperscaler peers as accelerating AWS sales and growing ambitions for its custom Trainium AI chips help fuel momentum. Yahoo Finance Executive Editor Brian Sozzi highlights three things he's watching to determine whether Amazon can build on its momentum and deliver another winning year for investors in 2027.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "technology",
+          "relevance_score": 0.75
+        },
+        {
+          "topic": "competition",
+          "relevance_score": 0.55
+        },
+        {
+          "topic": "products",
+          "relevance_score": 0.4
+        }
+      ],
+      "url": "https://finance.yahoo.com/video/amazon-is-outperforming-its-hyperscaler-rivals-3-things-to-watch-in-2027-145848266.html",
+      "overall_sentiment_score": 0.0,
+      "overall_sentiment_label": "Neutral",
+      "relevance": 0.2
+    },
+    {
+      "id": 144970662,
+      "time_published": "2026-12-31T14:52:00Z",
+      "title": "Broadcom Is Reportedly Lending Oracle Up to $15.7 Billion",
+      "summary": "Oracle's bonds cost far more than a loan from a supplier that wants Oracle buying its chips. Two filings describe the same deal without naming names, and the cheap rate hides a catch that shifts risk onto the lender.",
+      "source": "Yahoo",
+      "category": "company",
+      "topics": [
+        {
+          "topic": "business_financing",
+          "relevance_score": 0.95
+        },
+        {
+          "topic": "financials",
+          "relevance_score": 0.9
+        },
+        {
+          "topic": "technology",
+          "relevance_score": 0.85
+        },
+        {
+          "topic": "credit_risk",
+          "relevance_score": 0.8
+        },
+        {
+          "topic": "financial_markets",
+          "relevance_score": 0.55
+        }
+      ],
+      "url": "https://247wallst.com/investing/2026/12/31/broadcom-is-reportedly-lending-oracle-up-to-15-7-billion/",
+      "overall_sentiment_score": 0.25,
+      "overall_sentiment_label": "Somewhat-Bullish",
+      "relevance": 0.9
     }
   ],
-  "price_asof": "2026-11-11T11:52:03.576Z",
-  "ratios_asof": "2026-11-09T00:00:00.000Z",
-  "reporting_currency": null,
-  "fundamentals_basis": null
+  "price_asof": "2027-01-01T18:56:07.277933+00:00",
+  "ratios_asof": "2027-01-01T18:56:07.277933+00:00",
+  "reporting_currency": "USD",
+  "fundamentals_basis": "TTM"
 }
