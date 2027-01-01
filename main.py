@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 from pydantic import SecretStr
 from langchain_core.runnables import RunnableConfig
 
-from classes import Filter, FredIndicatorWithData, FredMetadataResponse, FredSeriesObservationFiltered, FredSeriesResponse, FredSeriesStatSummary, NewsResponse, MacroReportOutput, PortfolioConstraint, PortfolioConstraintsOutput, PortfolioReport, ScanResponse, SummarizationGraphState, OverallGraphState
+from classes import Filter, FredIndicatorWithData, FredMetadataResponse, FredSeriesObservationFiltered, FredSeriesResponse, FredSeriesStatSummary, MacroReportOutput, PortfolioConstraint, PortfolioConstraintsOutput, PortfolioReport, ScanResponse, SummarizationGraphState, OverallGraphState
 from constants import ALL_FRED_INDICATORS_SERIES_IDS, CONSTRAINT_DESCS, ETF_TICKERS, FRED_INDICATORS, IS_TESTING
 from stock_report_builder import build_stock_report
 from graph_states import AllocatorGraphState, OrchestratorGraphState
@@ -35,8 +35,6 @@ SCREENER_FILTERS: List[Filter] = [
     {"field": "exchange", "operator": "IN", "value": ("NASDAQ", "NYSE" , "NYSE Arca" , "FSE" , "LSE")}
 ]
 
-NEWS_SELECT = "id,time_published,title,summary,source,source_domain,category,topics,url,overall_sentiment_score,overall_sentiment_label"
-
 DATE_3_YEARS_AGO = (pd.Timestamp.now() - pd.DateOffset(years=3)).strftime('%Y-%m-%d')
 
 CONSTRAINT_ITERATION_LIMIT = 1
@@ -59,36 +57,6 @@ def fetch_scan_results(filters: List[Filter], api_key: str) -> ScanResponse:
         url="https://api.tickerbot.io/v2/scan",
         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
         json=serialize_screener_filters(filters)
-    )
-    return response.json()
-
-def fetch_asset_news(ticker: str, api_key: str) -> NewsResponse:
-
-    params = {
-        "ticker": ticker,
-        "min_relevance": "0.8",
-        "from": "2026-10-23",
-        "select": f"{NEWS_SELECT}, ticker_data -> '{ticker}' ->> 'rel' AS relevance",
-        "limit": "10"
-   }
-    
-    response = requests.get(
-        url=f"https://api.tickerbot.io/v2/sandbox/news",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        params=params,
-    )
-
-    return response.json()
-
-def fetch_asset_info(tickers: str |List[str], api_key: str) -> dict:
-
-    if isinstance(tickers, str):
-        tickers = [tickers]
-    
-    response = requests.get(
-        url=f"https://api.tickerbot.io/v2/sandbox/tickers/{','.join(tickers)}",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        params={"tickers": ",".join(tickers)},
     )
     return response.json()
 

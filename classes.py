@@ -24,19 +24,6 @@ class ScanQuery(TypedDict):
     universe: str | None
     asset_class: str | list[str] | None
 
-class NewsQuery(TypedDict):
-    q: str | None
-    tickers: list[str]
-    min_relevance: float
-    from_: str
-    select: list[str]
-    group_by: str | None
-    having: str | None
-    order: str
-    dir: str
-    limit: int
-    surface: str
-
 class ScanCoverageColumn(TypedDict):
     null_rows: int
     evaluable_rows: int
@@ -100,13 +87,6 @@ class ArticleAnalysis(BaseModel):
 
 class BatchNewsAnalysis(BaseModel):
     articles: list[ArticleAnalysis]
-
-class NewsResponse(TypedDict):
-    results: list[NewsResult]
-    as_of: str
-    next_cursor: NotRequired[str | None]
-    query: NewsQuery
-    count: int
 
 class Filter(TypedDict):
     field: str
